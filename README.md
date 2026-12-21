@@ -2,6 +2,8 @@
 
 A small web app that checks if text is easy to read on its background. It shows the WCAG 2.x contrast ratio and pass/fail grades for AA and AAA. It uses only HTML, CSS and JavaScript. It has no build step and no dependencies.
 
+![Screenshot of the Contrast Checker app](docs/screenshot.png)
+
 ## Live demo
 
 https://sp20078.github.io/contrast-checker/
