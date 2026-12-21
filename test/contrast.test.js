@@ -10,6 +10,7 @@ import {
   parseHex,
   readColors,
   relativeLuminance,
+  shareUrl,
   toHex,
 } from "../contrast.js";
 
@@ -170,4 +171,31 @@ test("buildQuery: builds a query string and round-trips with readColors", () => 
 test("buildQuery: returns an empty string for bad input", () => {
   assert.equal(buildQuery("#fff", "nope"), "");
   assert.equal(buildQuery("", "#000"), "");
+});
+
+test("shareUrl: adds the colors to a plain URL", () => {
+  assert.equal(
+    shareUrl("https://sp20078.github.io/contrast-checker/", "#2563eb", "#ffffff"),
+    "https://sp20078.github.io/contrast-checker/?text=%232563eb&bg=%23ffffff"
+  );
+  assert.equal(
+    shareUrl("http://localhost:8000/", "#abc", "#000"),
+    "http://localhost:8000/?text=%23aabbcc&bg=%23000000"
+  );
+});
+
+test("shareUrl: replaces an old query string or hash", () => {
+  assert.equal(
+    shareUrl("https://example.com/app/?text=%23111111&bg=%23222222", "#fff", "#000"),
+    "https://example.com/app/?text=%23ffffff&bg=%23000000"
+  );
+  assert.equal(
+    shareUrl("https://example.com/app/#top", "#fff", "#000"),
+    "https://example.com/app/?text=%23ffffff&bg=%23000000"
+  );
+});
+
+test("shareUrl: returns an empty string for bad input", () => {
+  assert.equal(shareUrl("https://example.com/", "#fff", "nope"), "");
+  assert.equal(shareUrl("https://example.com/", "", "#000"), "");
 });
