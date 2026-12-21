@@ -2,11 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  buildQuery,
   checkContrast,
   contrastRatio,
   evaluate,
   formatRatio,
   parseHex,
+  readColors,
   relativeLuminance,
   toHex,
 } from "../contrast.js";
@@ -130,4 +132,42 @@ test("evaluate: #777777 on white fails normal-text AA", () => {
 test("evaluate: returns null when a color is invalid", () => {
   assert.equal(evaluate("#fff", "nope"), null);
   assert.equal(evaluate("", "#fff"), null);
+});
+
+test("readColors: reads text and bg from a query string", () => {
+  assert.deepEqual(readColors("?text=%232563eb&bg=%23ffffff"), {
+    text: "#2563eb",
+    background: "#ffffff",
+  });
+  assert.deepEqual(readColors("?text=abc&bg=000"), {
+    text: "#aabbcc",
+    background: "#000000",
+  });
+  assert.deepEqual(readColors("text=#ABCDEF&bg=#123"), {
+    text: "#abcdef",
+    background: "#112233",
+  });
+});
+
+test("readColors: returns null when a color is missing or invalid", () => {
+  assert.equal(readColors(""), null);
+  assert.equal(readColors("text=%23fff"), null);
+  assert.equal(readColors("bg=%23fff"), null);
+  assert.equal(readColors("?text=%23fff&bg=nope"), null);
+  assert.equal(readColors("?text=%2312&bg=%23fff"), null);
+});
+
+test("buildQuery: builds a query string and round-trips with readColors", () => {
+  const query = buildQuery("#FFF", "#000");
+  assert.equal(query, "?text=%23ffffff&bg=%23000000");
+  assert.deepEqual(readColors(query), {
+    text: "#ffffff",
+    background: "#000000",
+  });
+  assert.equal(buildQuery("#abc", "#def"), "?text=%23aabbcc&bg=%23ddeeff");
+});
+
+test("buildQuery: returns an empty string for bad input", () => {
+  assert.equal(buildQuery("#fff", "nope"), "");
+  assert.equal(buildQuery("", "#000"), "");
 });
