@@ -194,7 +194,7 @@ button:focus-visible {
   font-size: 0.85rem;
 }
 
-grades tbody th {
+.grades tbody th {
   text-align: left;
   font-weight: 600;
 }
