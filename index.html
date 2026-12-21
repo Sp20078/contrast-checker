@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contrast Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Contrast Checker</h1>
+    <p class="lead">Check if text is easy to read on its background.</p>
+
+    <section class="controls" aria-label="Colors">
+      <div class="color-field">
+        <label for="text-hex">Text color</label>
+        <div class="color-row">
+          <input id="text-picker" type="color" value="#222222" aria-label="Pick text color" />
+          <input id="text-hex" type="text" value="#222222" spellcheck="false" autocomplete="off" maxlength="7" />
+        </div>
+      </div>
+      <button id="swap" type="button" class="swap" title="Swap text and background colors">Swap</button>
+      <div class="color-field">
+        <label for="bg-hex">Background color</label>
+        <div class="color-row">
+          <input id="bg-picker" type="color" value="#ffffff" aria-label="Pick background color" />
+          <input id="bg-hex" type="text" value="#ffffff" spellcheck="false" autocomplete="off" maxlength="7" />
+        </div>
+      </div>
+    </section>
+    <p id="error" class="error hidden" role="alert">Use a hex color like #1a2b3c or #abc.</p>
+
+    <section id="preview" class="preview" aria-label="Color preview">
+      <p class="sample-large">Large text sample</p>
+      <p class="sample-normal">Normal text sample. The quick brown fox jumps over the lazy dog.</p>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <p class="ratio" id="ratio">&mdash;</p>
+      <p class="ratio-label">contrast ratio</p>
+      <table class="grades">
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Text size</span></th>
+            <th scope="col">AA</th>
+            <th scope="col">AAA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Normal text</th>
+            <td id="normal-aa"></td>
+            <td id="normal-aaa"></td>
+          </tr>
+          <tr>
+            <th scope="row">Large text</th>
+            <td id="large-aa"></td>
+            <td id="large-aaa"></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="hint">Normal text needs 4.5:1 for AA and 7:1 for AAA. Large text needs 3:1 for AA and 4.5:1 for AAA.</p>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
