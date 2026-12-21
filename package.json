@@ -1,0 +1,10 @@
+{
+  "name": "contrast-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Check if text is easy to read on its background (WCAG contrast).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
