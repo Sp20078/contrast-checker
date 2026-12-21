@@ -98,3 +98,26 @@ export function evaluate(textHex, bgHex) {
     grades: checkContrast(ratio),
   };
 }
+
+/**
+ * Read text and background colors from a URL query string.
+ * Expects ?text=...&bg=... . Returns null if either color is missing or invalid.
+ */
+export function readColors(search) {
+  const params = new URLSearchParams(search);
+  const text = parseHex(params.get("text"));
+  const background = parseHex(params.get("bg"));
+  if (!text || !background) return null;
+  return { text: toHex(text), background: toHex(background) };
+}
+
+/**
+ * Build a URL query string like "?text=%23222222&bg=%23ffffff" for two colors.
+ * Returns an empty string if either color is invalid.
+ */
+export function buildQuery(textHex, bgHex) {
+  const result = evaluate(textHex, bgHex);
+  if (!result) return "";
+  const params = new URLSearchParams({ text: result.text, bg: result.background });
+  return "?" + params.toString();
+}

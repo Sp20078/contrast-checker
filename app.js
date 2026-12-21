@@ -1,4 +1,11 @@
-import { evaluate, formatRatio, parseHex, toHex } from "./contrast.js";
+import {
+  buildQuery,
+  evaluate,
+  formatRatio,
+  parseHex,
+  readColors,
+  toHex,
+} from "./contrast.js";
 
 const textPicker = document.getElementById("text-picker");
 const textHex = document.getElementById("text-hex");
@@ -41,6 +48,15 @@ function render() {
   setCell(cells.normalAAA, result.grades.normalAAA);
   setCell(cells.largeAA, result.grades.largeAA);
   setCell(cells.largeAAA, result.grades.largeAAA);
+
+  updateUrl(result);
+}
+
+function updateUrl(result) {
+  const query = buildQuery(result.text, result.background);
+  if (!query) return;
+  if (window.location.search === query) return;
+  history.replaceState(null, "", window.location.pathname + query + window.location.hash);
 }
 
 textPicker.addEventListener("input", function () {
@@ -79,5 +95,11 @@ swapButton.addEventListener("click", function () {
   bgHex.value = toHex(text);
   render();
 });
+
+const initial = readColors(window.location.search);
+if (initial) {
+  textHex.value = initial.text;
+  bgHex.value = initial.background;
+}
 
 render();
