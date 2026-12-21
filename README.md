@@ -17,6 +17,7 @@ https://sp20078.github.io/contrast-checker/
 - Check AA and AAA grades for normal text and large text
 - Swap the text and background colors
 - Share the colors with a link. The page reads the colors from the URL, and the URL updates when the colors change
+- Copy the current link with the Copy link button
 
 ## Share a link
 
@@ -26,7 +27,7 @@ The page keeps the two colors in the URL. Open a link like this to load the colo
 https://sp20078.github.io/contrast-checker/?text=%232563eb&bg=%23ffffff
 ```
 
-`text` is the text color and `bg` is the background color. The `%23` is the `#` sign. The URL changes when you pick or type a new color, so you can copy the address bar to share the current pair. A missing or bad color in the URL falls back to the default colors.
+`text` is the text color and `bg` is the background color. The `%23` is the `#` sign. The URL changes when you pick or type a new color, so you can copy the address bar to share the current pair. You can also press the Copy link button. It puts the current link on your clipboard and shows the text "Link copied." for a moment. A missing or bad color in the URL falls back to the default colors.
 
 ## Run it
 

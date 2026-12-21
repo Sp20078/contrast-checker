@@ -4,6 +4,7 @@ import {
   formatRatio,
   parseHex,
   readColors,
+  shareUrl,
   toHex,
 } from "./contrast.js";
 
@@ -12,6 +13,8 @@ const textHex = document.getElementById("text-hex");
 const bgPicker = document.getElementById("bg-picker");
 const bgHex = document.getElementById("bg-hex");
 const swapButton = document.getElementById("swap");
+const copyButton = document.getElementById("copy-link");
+const copyStatus = document.getElementById("copy-status");
 const errorMessage = document.getElementById("error");
 const preview = document.getElementById("preview");
 const ratioOutput = document.getElementById("ratio");
@@ -94,6 +97,52 @@ swapButton.addEventListener("click", function () {
   textHex.value = toHex(background);
   bgHex.value = toHex(text);
   render();
+});
+
+let copyTimer = 0;
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (error) {
+    // Use the fallback below.
+  }
+
+  const helper = document.createElement("textarea");
+  helper.value = text;
+  helper.setAttribute("readonly", "");
+  helper.style.position = "fixed";
+  helper.style.opacity = "0";
+  document.body.appendChild(helper);
+  helper.select();
+
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch (error) {
+    ok = false;
+  }
+
+  document.body.removeChild(helper);
+  return ok;
+}
+
+function showCopyStatus(message) {
+  copyStatus.textContent = message;
+  if (copyTimer) clearTimeout(copyTimer);
+  copyTimer = setTimeout(function () {
+    copyStatus.textContent = "";
+  }, 2500);
+}
+
+copyButton.addEventListener("click", async function () {
+  const url = shareUrl(window.location.href, textHex.value, bgHex.value);
+  if (!url) return;
+  const copied = await copyText(url);
+  showCopyStatus(copied ? "Link copied." : "Could not copy the link.");
 });
 
 const initial = readColors(window.location.search);
