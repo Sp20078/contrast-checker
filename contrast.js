@@ -121,3 +121,15 @@ export function buildQuery(textHex, bgHex) {
   const params = new URLSearchParams({ text: result.text, bg: result.background });
   return "?" + params.toString();
 }
+
+/**
+ * Build a full shareable URL from a base URL and two colors.
+ * Any query string or hash on the base is replaced.
+ * Returns an empty string if either color is invalid.
+ */
+export function shareUrl(base, textHex, bgHex) {
+  const query = buildQuery(textHex, bgHex);
+  if (!query) return "";
+  const clean = String(base).split(/[?#]/)[0];
+  return clean + query;
+}
